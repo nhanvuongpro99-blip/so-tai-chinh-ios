@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#1b1816" id="metaThemeColor">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" id="metaAppleStatusBar">
+<meta name="apple-mobile-web-app-status-bar-style" content="default" id="metaAppleStatusBar">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Sổ Tài Chính">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231b1816'/%3E%3Crect x='22' y='21' width='48' height='18' rx='7' fill='%2310b981'/%3E%3Crect x='17' y='28' width='66' height='52' rx='12' fill='%23d98a2b' stroke='%23fbbf24' stroke-width='2'/%3E%3Crect x='58' y='45' width='28' height='18' rx='9' fill='%23fcfaf2'/%3E%3Ccircle cx='67' cy='54' r='4.2' fill='%23b45309'/%3E%3Crect x='27' y='60' width='6' height='10' rx='2' fill='%23fcfaf2'/%3E%3Crect x='36' y='54' width='6' height='16' rx='2' fill='%23fcfaf2'/%3E%3Crect x='45' y='47' width='6' height='23' rx='2' fill='%23fcfaf2'/%3E%3C/svg%3E">
-<title>Sổ Tài Chính v1.5 — Quản Lý Dòng Tiền Cá Nhân (iOS)</title>
+<title>Sổ Tài Chính v1.6 — Quản Lý Dòng Tiền Cá Nhân (iOS)</title>
 <style>
 :root {
 --bg-base: #12100e;
@@ -97,16 +97,21 @@ position: fixed; inset: 0; width: 100%; max-width: 680px; margin: 0 auto;
 height: 100%; height: 100dvh; display: flex; flex-direction: column;
 overflow: hidden; background: var(--bg-base);
 }
-.app-header {
-flex: 0 0 auto; position: relative; z-index: 40;
-padding: calc(0.5rem + var(--safe-top)) 0.65rem 0.5rem;
-background: var(--bg-surface); border-bottom: 1px solid var(--border-color);
-display: flex; align-items: center; justify-content: space-between; gap: 0.35rem;
+.ios-notch-cap {
+position: fixed; top: 0; left: 0; right: 0; height: var(--safe-top);
+background: var(--bg-surface); z-index: 45; pointer-events: none;
 }
-.brand-left { display: flex; align-items: center; gap: 0.4rem; min-width: 0; flex: 1 1 auto; }
-.brand-icon { width: 30px; height: 30px; border-radius: 9px; overflow: hidden; flex-shrink: 0; box-shadow: 0 3px 8px var(--accent-glow); }
-.brand-icon img { width: 100%; height: 100%; display: block; }
-.brand-name { font-size: 0.9rem; font-weight: 800; letter-spacing: -0.015em; white-space: nowrap; line-height: 1.2; }
+.app-header {
+flex: 0 0 auto; position: relative; z-index: 42; isolation: isolate;
+padding: calc(0.56rem + var(--safe-top)) 0.7rem 0.56rem;
+background: var(--bg-surface); border-bottom: 1px solid var(--border-highlight);
+display: flex; align-items: center; justify-content: space-between; gap: 0.38rem;
+-webkit-font-smoothing: antialiased; transform: translateZ(0);
+}
+.brand-left { display: flex; align-items: center; gap: 0.46rem; min-width: 0; flex: 1 1 auto; }
+.brand-icon { width: 32px; height: 32px; border-radius: 9px; overflow: hidden; flex-shrink: 0; border: 1px solid var(--border-highlight); background: var(--bg-surface); }
+.brand-icon img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.brand-name { font-size: 0.94rem; font-weight: 800; color: var(--text-main); letter-spacing: -0.015em; white-space: nowrap; line-height: 1.2; }
 .header-actions { display: flex; align-items: center; gap: 0.26rem; flex-shrink: 0; }
 .period-pill-btn {
 background: var(--accent-soft); border: 1px solid var(--accent); color: var(--accent);
@@ -394,27 +399,26 @@ background: var(--bg-elevated); font-size: 1.15rem; flex: 0 0 auto;
 display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
 }
 .wf-ic-pill.active { background: var(--accent); border-color: var(--accent); }
-
 .ios-install-bar {
-  display: none; align-items: center; justify-content: space-between; gap: 0.45rem;
-  padding: 0.46rem 0.68rem; background: var(--accent-soft); border-bottom: 1px solid var(--accent);
-  font-size: 0.74rem; font-weight: 700; color: var(--text-main); flex-shrink: 0;
+display: none; align-items: center; justify-content: space-between; gap: 0.45rem;
+padding: 0.46rem 0.68rem; background: var(--accent-soft); border-bottom: 1px solid var(--accent);
+font-size: 0.74rem; font-weight: 700; color: var(--text-main); flex-shrink: 0;
 }
 .ios-install-bar.show { display: flex; }
 @supports (-webkit-touch-callout: none) {
-  body, .app-shell, .sheet-panel, button, .card, .tx-row, .wp-card, .chip, .cat-chip {
-    -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
-  }
-  input, textarea, select { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
-  .input, .select, .input-sm, .select-sm { font-size: 16px; }
-  input[type="date"], input[type="time"], input[type="month"] {
-    -webkit-appearance: none; appearance: none; min-width: 0; max-width: 100%;
-    min-height: 38px; line-height: 1.25;
-  }
-  .app-shell { height: -webkit-fill-available; height: 100dvh; }
-  .app-header { padding-top: calc(0.55rem + env(safe-area-inset-top, 0px)); }
-  .bottom-nav { padding-bottom: calc(0.38rem + env(safe-area-inset-bottom, 0px)); }
-  .sheet-panel { max-height: 88dvh; }
+body, .app-shell, .sheet-panel, button, .card, .tx-row, .wp-card, .chip, .cat-chip {
+-webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+input, textarea, select { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
+.input, .select, .input-sm, .select-sm { font-size: 16px; }
+input[type="date"], input[type="time"], input[type="month"] {
+-webkit-appearance: none; appearance: none; min-width: 0; max-width: 100%;
+min-height: 38px; line-height: 1.25;
+}
+.app-shell { position: fixed; inset: 0; height: auto; }
+.app-header { padding-top: calc(0.6rem + env(safe-area-inset-top, 0px)); background-color: var(--bg-surface); }
+.bottom-nav { padding-bottom: calc(0.4rem + env(safe-area-inset-bottom, 0px)); }
+.sheet-panel { max-height: 88dvh; }
 }
 </style>
 </head>
@@ -445,13 +449,14 @@ display: inline-flex; align-items: center; justify-content: center; cursor: poin
 </div>
 </div>
 </div>
+<div class="ios-notch-cap" aria-hidden="true"></div>
 <div class="app-shell">
 <header class="app-header">
 <div class="brand-left">
-<div class="brand-icon"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231b1816'/%3E%3Crect x='22' y='21' width='48' height='18' rx='7' fill='%2310b981'/%3E%3Crect x='17' y='28' width='66' height='52' rx='12' fill='%23d98a2b' stroke='%23fbbf24' stroke-width='2'/%3E%3Crect x='58' y='45' width='28' height='18' rx='9' fill='%23fcfaf2'/%3E%3Ccircle cx='67' cy='54' r='4.2' fill='%23b45309'/%3E%3Crect x='27' y='60' width='6' height='10' rx='2' fill='%23fcfaf2'/%3E%3Crect x='36' y='54' width='6' height='16' rx='2' fill='%23fcfaf2'/%3E%3Crect x='45' y='47' width='6' height='23' rx='2' fill='%23fcfaf2'/%3E%3C/svg%3E" alt="Logo"></div>
+<div class="brand-icon"><img src="icon-192.png" alt="Logo"></div>
 <div style="min-width:0;">
 <div class="brand-name">Sổ Tài Chính</div>
-<div style="font-size:0.68rem; color:var(--text-muted); font-weight:700;" id="headerSubStatus">v1.5 • iOS Offline</div>
+<div style="font-size:0.7rem; color:var(--text-secondary); font-weight:700;" id="headerSubStatus">v1.6 • iOS Offline</div>
 </div>
 </div>
 <div class="header-actions">
@@ -1216,6 +1221,15 @@ display: inline-flex; align-items: center; justify-content: center; cursor: poin
 </div>
 <input type="file" id="jsonFileInput" accept=".json,application/json,text/plain,*/*" style="display:none;">
 </div>
+<div class="card" style="margin-bottom:0; padding:0.72rem;">
+<div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+<div>
+<div style="font-size:0.84rem; font-weight:800;">📲 Phiên Bản &amp; Cập Nhật</div>
+<div id="appVersionInfo" style="font-size:0.72rem; color:var(--text-secondary);">Phiên bản v1.6 • iOS Offline</div>
+</div>
+<button type="button" class="btn btn-ghost btn-sm" id="btnCheckAppUpdate">🔄 Kiểm tra cập nhật</button>
+</div>
+</div>
 <div class="card" style="margin-bottom:0; padding:0.72rem; border-color:rgba(244,63,94,0.35);">
 <div style="font-size:0.82rem; font-weight:800; color:var(--rose); margin-bottom:0.22rem;">🗑️ Đặt Lại Giao Dịch Về 0 ₫</div>
 <div style="font-size:0.72rem; color:var(--text-secondary); margin-bottom:0.52rem;">Chỉ xóa giao dịch 8 loại &amp; đưa số dư ví về 0 ₫ — giữ nguyên ví, thứ tự ví và cây hạng mục.</div>
@@ -1248,6 +1262,8 @@ display: inline-flex; align-items: center; justify-content: center; cursor: poin
 <script>
 (function() {
 'use strict';
+const APP_VERSION = '1.6';
+const APP_CACHE_NAME = 'so-tai-chinh-ios-v1.6';
 const STORAGE_KEY = 'SO_TAI_CHINH_MOBILE_V1';
 const IS_IOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const IDB_NAME = 'SoTaiChinhIOSMirrorDB';
@@ -1994,8 +2010,9 @@ const meta = $id('metaThemeColor');
 const topBg = state.theme === 'light' ? '#ffffff' : (state.theme === 'paper' ? '#fcfaf2' : '#1b1816');
 if (meta) meta.content = topBg;
 const appleBar = $id('metaAppleStatusBar');
-if (appleBar) appleBar.content = state.theme === 'dark' ? 'black-translucent' : 'default';
+if (appleBar) appleBar.content = 'default';
 document.documentElement.style.backgroundColor = topBg;
+if (document.body) document.body.style.backgroundColor = topBg;
 document.querySelectorAll('#accentSwitchGrid [data-set-accent]').forEach(btn => {
 const act = btn.dataset.setAccent === state.accent;
 btn.classList.toggle('btn-primary', act); btn.classList.toggle('btn-ghost', !act);
@@ -2070,6 +2087,7 @@ else if (activeScreen === 'reports' && dirtyScreens.reports) { renderReportsScre
 function renderAll() {
 markAllDirty();
 renderActiveScreen();
+syncAllWalletTriggers();
 }
 function renderHomeScreen(pCtx, ov) {
 setText('homeAvailableBal', formatVNDMasked(ov.spendingBalance));
@@ -2315,8 +2333,8 @@ const rowsHtml = txs.map(tx => {
 const meta = FIN_TX_META[tx.type] || FIN_TX_META.expense;
 const ic = extractCategoryIcon(tx.category, tx.type);
 const wObj = wMap[tx.walletId], twObj = wMap[tx.toWalletId];
-let wTxt = wObj ? wObj.name : 'Ví';
-if ((tx.type === 'transfer' || tx.type === 'invest') && twObj) wTxt += ` ➔ ${twObj.name}`;
+let wTxt = wObj ? getWalletDisplayInfo(wObj).fullLabel : 'Ví';
+if ((tx.type === 'transfer' || tx.type === 'invest') && twObj) wTxt += ` ➔ ${getWalletDisplayInfo(twObj).fullLabel}`;
 const sub = [];
 if (tx.time) sub.push('🕒 ' + tx.time);
 sub.push(wTxt);
@@ -2493,7 +2511,7 @@ tlHtml = `<div class="debt-timeline-box"><div style="display:flex;justify-conten
 const tx = it.tx, meta = FIN_TX_META[tx.type] || { label:tx.type, color:'var(--text-main)', icon:'•' };
 const wObj = wMap[tx.walletId];
 const balTxt = it.afterPayable>0?`Nợ: ${formatVNDMasked(it.afterPayable)}`:(it.afterReceivable>0?`Chờ thu: ${formatVNDMasked(it.afterReceivable)}`:'✓ Tất toán 0 ₫');
-return `<div class="debt-tl-item" data-debt-edit-tx="${tx.id}" style="cursor:pointer;"><div style="min-width:0;flex:1;"><div style="font-size:0.8rem;font-weight:700;">${meta.icon} ${meta.label} <span style="color:var(--text-muted);font-weight:500;">• ${fmtDMY(tx.date)}</span></div><div style="font-size:0.72rem;color:var(--text-muted);">${escapeHtml(tx.desc || (wObj ? wObj.name : 'Ví'))}</div></div><div style="text-align:right;flex-shrink:0;"><div class="mono" style="font-size:0.84rem;font-weight:800;color:${meta.color};">${formatVNDMasked(tx.amount)}</div><div class="mono" style="font-size:0.69rem;color:${it.afterPayable>0?'var(--rose)':(it.afterReceivable>0?'var(--amber)':'var(--emerald)')};">${balTxt}</div></div></div>`;
+return `<div class="debt-tl-item" data-debt-edit-tx="${tx.id}" style="cursor:pointer;"><div style="min-width:0;flex:1;"><div style="font-size:0.8rem;font-weight:700;">${meta.icon} ${meta.label} <span style="color:var(--text-muted);font-weight:500;">• ${fmtDMY(tx.date)}</span></div><div style="font-size:0.72rem;color:var(--text-muted);">${escapeHtml(tx.desc || (wObj ? getWalletDisplayInfo(wObj).fullLabel : 'Ví'))}</div></div><div style="text-align:right;flex-shrink:0;"><div class="mono" style="font-size:0.84rem;font-weight:800;color:${meta.color};">${formatVNDMasked(tx.amount)}</div><div class="mono" style="font-size:0.69rem;color:${it.afterPayable>0?'var(--rose)':(it.afterReceivable>0?'var(--amber)':'var(--emerald)')};">${balTxt}</div></div></div>`;
 }).join('')}</div>`;
 }
 return `<div class="debt-card"><div class="debt-head" data-debt-toggle="${escapeHtml(p.person)}"><div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;"><strong style="font-size:0.88rem;">${isExp?'▾':'▸'} 👤 ${escapeHtml(p.person)} <span class="badge badge-muted">${p.txCount} GD</span></strong>${(p.netReceivable===0&&p.netPayable===0)?'<span class="badge badge-emerald">✓ Đã tất toán</span>':''}</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:0.45rem;margin-top:0.45rem;font-size:0.75rem;"><div><span style="color:var(--text-muted);">Chờ thu:</span> <strong class="mono" style="color:var(--amber);">${formatVNDMasked(p.netReceivable)}</strong></div><div><span style="color:var(--text-muted);">Phải trả:</span> <strong class="mono" style="color:var(--rose);">${formatVNDMasked(p.netPayable)}</strong></div></div><div style="display:flex;gap:0.35rem;margin-top:0.5rem;flex-wrap:wrap;"><button type="button" class="btn btn-ghost btn-xs" data-debt-btn="${escapeHtml(p.person)}">${isExp?'▴ Ẩn lịch sử':'📜 Xem lịch sử'}</button>${p.netReceivable>0?`<button type="button" class="btn btn-emerald btn-xs" data-qdebt="debt_collect" data-dp="${escapeHtml(p.person)}" data-da="${p.netReceivable}">💵 Thu nợ</button>`:''}${p.netPayable>0?`<button type="button" class="btn btn-danger btn-xs" data-qdebt="debt_repay" data-dp="${escapeHtml(p.person)}" data-da="${p.netPayable}">💸 Trả nợ</button>`:''}</div></div>${tlHtml}</div>`;
@@ -2967,7 +2985,7 @@ drawRRect(ctx, PAD+14, ty+20, IN-28, 7, 3.5); ctx.fillStyle=P.track; ctx.fill();
 drawRRect(ctx, PAD+14, ty+20, Math.max(8, Math.round(((IN-28)*pct)/100)), 7, 3.5); ctx.fillStyle=P.exp; ctx.fill();
 ty += 42;
 });
-ctx.textAlign='left'; ctx.fillStyle=P.muted; ctx.font=`600 11px ${FS}`; ctx.fillText('Sổ Tài Chính v1.5 • 100% Offline', PAD, H-PAD-16);
+ctx.textAlign='left'; ctx.fillStyle=P.muted; ctx.font=`600 11px ${FS}`; ctx.fillText('Sổ Tài Chính v1.6 • 100% Offline', PAD, H-PAD-16);
 return { canvas: cv, name: `Bao_Cao_Ky_${pCtx.slug}_${getLocalDateStr(0)}.png`, sub: `${pCtx.label} • ${pCtx.txs.length} GD` };
 }
 if (mode === 'debt' && activeDebtObj) {
@@ -3006,7 +3024,7 @@ ry += 40;
 if (idx < rows.length - 1 || extra > 0) { ctx.fillStyle=P.border; ctx.fillRect(PAD+1, ry-1, IN-2, 1); }
 });
 if (extra > 0) { ctx.textAlign='center'; ctx.fillStyle=P.muted; ctx.font=`700 11.5px ${FS}`; ctx.fillText(`... và ${extra} giao dịch khác (dùng Copy hoặc CSV để xem đủ)`, W/2, ry+8); }
-ctx.textAlign='left'; ctx.fillStyle=P.muted; ctx.font=`600 11px ${FS}`; ctx.fillText('Sổ Tài Chính v1.5 • Đối soát công nợ', PAD, H-PAD-16);
+ctx.textAlign='left'; ctx.fillStyle=P.muted; ctx.font=`600 11px ${FS}`; ctx.fillText('Sổ Tài Chính v1.6 • Đối soát công nợ', PAD, H-PAD-16);
 return { canvas: cv, name: `Doi_Soat_${slugifyVN(p.person)}_${getLocalDateStr(0)}.png`, sub: `Đối soát: ${p.person} • ${p.txCount} GD` };
 }
 const fCtx = getFilteredLedgerContext();
@@ -3042,7 +3060,7 @@ ry += 38;
 if (idx < txs.length - 1 || extra > 0) { ctx.fillStyle=P.border; ctx.fillRect(PAD+1, ry-1, IN-2, 1); }
 });
 if (extra > 0) { ctx.textAlign='center'; ctx.fillStyle=P.muted; ctx.font=`700 11.5px ${FS}`; ctx.fillText(`+ ${extra} giao dịch khác (xuất .CSV để xem toàn bộ ${fCtx.exportTxs.length} GD)`, W/2, ry+8); }
-ctx.textAlign='left'; ctx.fillStyle=P.muted; ctx.font=`600 11px ${FS}`; ctx.fillText('Sổ Tài Chính v1.5 • 100% Offline', PAD, H-PAD-16);
+ctx.textAlign='left'; ctx.fillStyle=P.muted; ctx.font=`600 11px ${FS}`; ctx.fillText('Sổ Tài Chính v1.6 • 100% Offline', PAD, H-PAD-16);
 return { canvas: cv, name: `So_Thu_Chi_${fCtx.slug}_${getLocalDateStr(0)}.png`, sub: `${fCtx.periodLabel} • ${fCtx.exportTxs.length} GD` };
 }
 function openImageReport(mode, debtObj) {
@@ -3173,7 +3191,7 @@ if (chk) { const w = state.wallets.find(x => x.id === chk.dataset.walToggleInc);
 });
 onEl('walletsListContainer', 'click', (e) => {
 const lB = e.target.closest('[data-wal-ledger]'), rB = e.target.closest('[data-wal-reconcile]'), eB = e.target.closest('[data-wal-edit]');
-if (lB) { state.financeConfig.walletFilter = lB.dataset.walLedger; ledgerVisibleLimit = 40; saveState(); switchScreen('ledger'); }
+if (lB) { state.financeConfig.walletFilter = lB.dataset.walLedger; ledgerVisibleLimit = 40; saveState(); setLedgerSubView('list'); switchScreen('ledger'); }
 else if (rB) openReconcileSheet(rB.dataset.walReconcile);
 else if (eB) openWalletSheet(eB.dataset.walEdit);
 });
@@ -3233,7 +3251,7 @@ onEl('repAnalysisBody', 'click', (e) => {
 const rcf = e.target.closest('[data-rcf]');
 if (rcf) { state.financeConfig.reportCatFilter = rcf.dataset.rcf; saveState(); renderAnalysisBody(getActivePeriodContext(), 'category'); return; }
 const jcat = e.target.closest('[data-jump-cat]');
-if (jcat) { state.financeConfig.categoryFilter = jcat.dataset.jumpCat; state.financeConfig.typeFilter = jcat.dataset.jumpType; ledgerVisibleLimit = 40; saveState(); switchScreen('ledger'); showToast(`🔎 Lọc theo "${jcat.dataset.jumpCat}"`); return; }
+if (jcat) { state.financeConfig.categoryFilter = jcat.dataset.jumpCat; state.financeConfig.typeFilter = jcat.dataset.jumpType; ledgerVisibleLimit = 40; saveState(); setLedgerSubView('list'); switchScreen('ledger'); showToast(`🔎 Lọc theo "${jcat.dataset.jumpCat}"`); return; }
 const dhf = e.target.closest('[data-dhf]');
 if (dhf) { expandedDebtFilter = dhf.dataset.dhf; renderAnalysisBody(getActivePeriodContext(), 'debt'); return; }
 const dcopy = e.target.closest('[data-debt-copy]');
@@ -3424,7 +3442,7 @@ onEl('monthlyBudgetForm', 'submit', (e) => { e.preventDefault(); state.financeCo
 document.querySelectorAll('#homeDonutTabs .seg-tab-btn').forEach(b => b.addEventListener('click', () => { state.financeConfig.donutMode = b.dataset.donut; saveState(); renderAll(); }));
 onEl('btnHomeJumpSavings', 'click', () => { activeWalletSubTab = 'savings'; dirtyScreens.wallets = true; switchScreen('wallets'); });
 onEl('btnHomeJumpDebt', 'click', () => { activeRepMainTab = 'analytics'; state.financeConfig.activeReportAnalysis = 'debt'; saveState(); switchScreen('reports'); });
-onEl('btnHomeJumpTemplates', 'click', () => { switchScreen('ledger'); document.querySelectorAll('#ledgerViewTabs .seg-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.lview === 'tpl')); $id('ledgerListView').style.display = 'none'; $id('ledgerTplView').style.display = 'block'; });
+onEl('btnHomeJumpTemplates', 'click', () => { setLedgerSubView('tpl'); switchScreen('ledger'); });
 onEl('btnHomeJumpCatBudgets', 'click', () => { activeRepMainTab = 'tools'; activeToolTab = 'budgets'; dirtyScreens.reports = true; switchScreen('reports'); });
 document.querySelectorAll('#periodPresetGrid [data-pmode]').forEach(b => b.addEventListener('click', () => {
 const m = b.dataset.pmode;
@@ -3438,11 +3456,13 @@ onEl('btnPPrevM', 'click', () => { state.financeConfig.periodMode = 'month'; sta
 onEl('btnPNextM', 'click', () => { state.financeConfig.periodMode = 'month'; state.financeConfig.viewAllMonths = false; state.financeConfig.selectedMonth = shiftMonthStr(state.financeConfig.selectedMonth, 1); state.financeConfig.calReportMonth = state.financeConfig.selectedMonth; $id('pMonthInp').value = state.financeConfig.selectedMonth; ledgerVisibleLimit = 40; saveState(); renderAll(); });
 onEl('pMonthInp', 'change', (e) => { if (!e.target.value) return; state.financeConfig.periodMode = 'month'; state.financeConfig.viewAllMonths = false; state.financeConfig.selectedMonth = e.target.value; state.financeConfig.calReportMonth = e.target.value; ledgerVisibleLimit = 40; saveState(); $id('periodSheet')?.classList.remove('open'); renderAll(); });
 onEl('btnApplyCustomPeriod', 'click', () => { state.financeConfig.periodMode = 'custom'; state.financeConfig.viewAllMonths = false; state.financeConfig.periodFrom = $id('pFromInp').value; state.financeConfig.periodTo = $id('pToInp').value; ledgerVisibleLimit = 40; saveState(); $id('periodSheet')?.classList.remove('open'); renderAll(); });
-document.querySelectorAll('#ledgerViewTabs .seg-tab-btn').forEach(b => b.addEventListener('click', () => {
-document.querySelectorAll('#ledgerViewTabs .seg-tab-btn').forEach(x => x.classList.toggle('active', x === b));
-$id('ledgerListView').style.display = b.dataset.lview === 'list' ? 'block' : 'none';
-$id('ledgerTplView').style.display = b.dataset.lview === 'tpl' ? 'block' : 'none';
-}));
+function setLedgerSubView(view) {
+const v = view === 'tpl' ? 'tpl' : 'list';
+document.querySelectorAll('#ledgerViewTabs .seg-tab-btn').forEach(x => x.classList.toggle('active', x.dataset.lview === v));
+if ($id('ledgerListView')) $id('ledgerListView').style.display = v === 'list' ? 'block' : 'none';
+if ($id('ledgerTplView')) $id('ledgerTplView').style.display = v === 'tpl' ? 'block' : 'none';
+}
+document.querySelectorAll('#ledgerViewTabs .seg-tab-btn').forEach(b => b.addEventListener('click', () => setLedgerSubView(b.dataset.lview)));
 onEl('btnToggleLedgerFilters', 'click', () => { const el = $id('ledgerAdvancedFilters'); if (el) el.style.display = el.style.display === 'none' ? 'flex' : 'none'; });
 onEl('ledgerSearchInput', 'input', debounce(() => { ledgerVisibleLimit = 40; dirtyScreens.ledger = true; renderActiveScreen(); }, 150));
 onEl('lfType', 'change', (e) => { state.financeConfig.typeFilter = e.target.value; ledgerVisibleLimit = 40; saveState(); renderAll(); });
@@ -3739,7 +3759,11 @@ const reader = new FileReader();
 reader.onload = () => {
 try {
 const parsed = JSON.parse(String(reader.result || '{}'));
-if (parsed && typeof parsed === 'object' && (parsed.tasks || parsed.journals || parsed.mindmaps || parsed.profile)) {
+if (!parsed || typeof parsed !== 'object' || (!Array.isArray(parsed.finances) && !Array.isArray(parsed.wallets))) {
+showToast('Tệp này không phải bản sao lưu của Sổ Tài Chính!', 'rose');
+return;
+}
+if (parsed.tasks || parsed.journals || parsed.mindmaps || parsed.profile) {
 try { localStorage.setItem(NORTHSTAR_PASSTHROUGH_KEY, JSON.stringify(parsed)); } catch (err) {}
 }
 const keepTheme = state.theme, keepAccent = state.accent, keepPin = state.pinConfig;
@@ -3747,7 +3771,7 @@ state = normalizeFinanceState(parsed);
 if (!parsed.accent) state.accent = keepAccent;
 if (!parsed.pinConfig) state.pinConfig = keepPin;
 if (!['dark','light','paper'].includes(parsed.theme)) state.theme = keepTheme;
-ledgerVisibleLimit = 40; saveState(); renderAll(); $id('settingsSheet')?.classList.remove('open');
+ledgerVisibleLimit = 40; saveState(); applyAppearance(); renderAll(); $id('settingsSheet')?.classList.remove('open');
 showToast(`📥 Đã nhập ${state.finances.length} giao dịch & ${state.wallets.length} ví!`);
 } catch (err) { showToast('Tệp JSON không hợp lệ!', 'rose'); }
 };
@@ -3779,10 +3803,69 @@ onEl('btnDismissIosBanner', 'click', () => {
 $id('iosInstallBanner')?.classList.remove('show');
 try { localStorage.setItem('STC_IOS_BANNER_DISMISSED', '1'); } catch (e) {}
 });
+if ($id('appVersionInfo')) {
+setText('appVersionInfo', `Phiên bản v${APP_VERSION} • ${isStandalonePwa ? 'App Màn hình chính' : 'Trình duyệt'} • Offline`);
+}
+let swRegRef = null;
+async function checkAndApplyAppUpdate() {
+const btn = $id('btnCheckAppUpdate');
+if (!navigator.onLine) {
+showToast('📡 Đang ngoại tuyến — bật Wi-Fi/4G để kiểm tra cập nhật.', 'amber');
+return;
+}
+if (btn) { btn.disabled = true; btn.textContent = '⏳ Đang kiểm tra...'; }
+try {
+let hasNewVersion = false;
+try {
+const resp = await fetch('./sw.js?t=' + Date.now(), { cache: 'no-store' });
+if (resp && resp.ok) {
+const swTxt = await resp.text();
+const m = swTxt.match(/CACHE_NAME\s*=\s*['"]([^'"]+)['"]/);
+if (m && m[1] && m[1] !== APP_CACHE_NAME) hasNewVersion = true;
+}
+} catch (e) {}
+if ('serviceWorker' in navigator) {
+const reg = swRegRef || await navigator.serviceWorker.getRegistration();
+if (reg) {
+swRegRef = reg;
+try { await reg.update(); } catch (e) {}
+if (reg.waiting || reg.installing) hasNewVersion = true;
+}
+}
+if (hasNewVersion) {
+showToast('✨ Phát hiện bản mới! Đang cập nhật (giữ nguyên 100% dữ liệu)...');
+saveState();
+if ('caches' in window) {
+const keys = await caches.keys();
+await Promise.all(keys.map(k => caches.delete(k)));
+}
+if (swRegRef && swRegRef.waiting) {
+try { swRegRef.waiting.postMessage({ type: 'SKIP_WAITING' }); } catch (e) {}
+}
+setTimeout(() => window.location.reload(), 350);
+return;
+}
+showToast(`✓ Bạn đang dùng phiên bản mới nhất (v${APP_VERSION})!`);
+} catch (err) {
+showToast('Không thể kiểm tra lúc này, thử lại khi có mạng ổn định.', 'amber');
+} finally {
+if (btn) { btn.disabled = false; btn.textContent = '🔄 Kiểm tra cập nhật'; }
+}
+}
+onEl('btnCheckAppUpdate', 'click', checkAndApplyAppUpdate);
 if (IS_IOS && window.visualViewport) {
 const syncVpHeight = () => {
 const sh = document.querySelector('.app-shell');
-if (sh && window.visualViewport.height > 240) sh.style.height = Math.round(window.visualViewport.height) + 'px';
+if (!sh) return;
+const vv = window.visualViewport;
+const kbOpen = (window.innerHeight - vv.height) > 110;
+if (kbOpen && vv.height > 240) {
+sh.style.top = Math.max(0, Math.round(vv.offsetTop)) + 'px';
+sh.style.height = Math.round(vv.height) + 'px';
+} else {
+sh.style.top = '';
+sh.style.height = '';
+}
 };
 window.visualViewport.addEventListener('resize', syncVpHeight);
 }
@@ -3812,7 +3895,18 @@ idbSaveStateStr(localStorage.getItem(STORAGE_KEY));
 })();
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
 window.addEventListener('load', () => {
-navigator.serviceWorker.register('./sw.js').catch(() => {});
+navigator.serviceWorker.register('./sw.js').then(reg => {
+swRegRef = reg;
+reg.addEventListener('updatefound', () => {
+const nw = reg.installing;
+if (!nw) return;
+nw.addEventListener('statechange', () => {
+if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+showToast('✨ Có bản cập nhật mới! Vào ⚙️ Cài đặt → Kiểm tra cập nhật.');
+}
+});
+});
+}).catch(() => {});
 });
 }
 })();

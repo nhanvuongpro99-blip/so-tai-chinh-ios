@@ -1,4 +1,4 @@
-const CACHE_NAME = 'so-tai-chinh-ios-v1.5';
+const CACHE_NAME = 'so-tai-chinh-ios-v1.6';
 const ASSETS = [
   './',
   './index.html',
@@ -24,11 +24,16 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
+});
+
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
 
-  // Navigation requests (opening app icon offline on iPhone 13): cache-first with index.html fallback
   if (req.mode === 'navigate') {
     event.respondWith(
       caches.match('./index.html', { ignoreSearch: true }).then((cachedPage) => {
@@ -45,7 +50,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Static assets: cache-first + background refresh
   event.respondWith(
     caches.match(req, { ignoreSearch: true }).then((cached) => {
       const net = fetch(req).then((resp) => {

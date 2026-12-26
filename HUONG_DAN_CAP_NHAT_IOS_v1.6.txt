@@ -1,0 +1,23 @@
+================================================================================
+HƯỚNG DẪN CẬP NHẬT SỔ TÀI CHÍNH v1.6 LÊN IPHONE 13 (KHO GITHUB so-tai-chinh-ios)
+================================================================================
+
+BƯỚC 1: GIẢI NÉN TỆP So_Tai_Chinh_iOS_PWA_v1.6.zip
+- Giải nén ra thư mục trên máy tính sẽ có: index.html, sw.js, manifest.json và các icon.
+
+BƯỚC 2: TẢI ĐÈ LÊN KHO GITHUB so-tai-chinh-ios (30 GIÂY)
+1. Mở kho https://github.com/nhanvuongpro99-blip/so-tai-chinh-ios
+2. Bấm nút "Add file" -> "Upload files".
+3. Kéo thả toàn bộ các tệp vừa giải nén (tối thiểu là index.html, sw.js, manifest.json)
+   vào khung tải lên -> bấm nút xanh "Commit changes".
+4. Chờ khoảng 1 phút để GitHub Pages cập nhật xong.
+
+BƯỚC 3: NHẬN BẢN v1.6 TRÊN IPHONE 13 (KHÔNG MẤT DỮ LIỆU)
+- Lưu ý: Do bản v1.6 đổi cấu hình thanh trạng thái tai thỏ từ "black-translucent" sang
+  "default" (hết hoàn toàn lỗi mờ vùng tai thỏ), để iPhone áp dụng cấu hình tai thỏ mới:
+  1. Mở app cũ -> bấm ⚙️ Cài đặt -> 📤 Xuất .JSON lưu 1 bản dự phòng vào Tệp (nếu đã nhập dữ liệu).
+  2. Mở Safari -> vào lại link https://nhanvuongpro99-blip.github.io/so-tai-chinh-ios/ ->
+     tải lại trang (hoặc vào ⚙️ -> 🔄 Kiểm tra cập nhật) -> bấm Chia sẻ -> Thêm vào MH chính.
+  (Từ bản v1.6 trở đi, mọi lần cập nhật sau bạn chỉ cần mở app -> ⚙️ Cài đặt -> bấm
+   "🔄 Kiểm tra cập nhật" là tự lên đời trong 2 giây mà không cần thêm lại icon!)
+================================================================================
