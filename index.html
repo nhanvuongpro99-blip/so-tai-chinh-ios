@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231b1816'/%3E%3Crect x='22' y='21' width='48' height='18' rx='7' fill='%2310b981'/%3E%3Crect x='17' y='28' width='66' height='52' rx='12' fill='%23d98a2b' stroke='%23fbbf24' stroke-width='2'/%3E%3Crect x='58' y='45' width='28' height='18' rx='9' fill='%23fcfaf2'/%3E%3Ccircle cx='67' cy='54' r='4.2' fill='%23b45309'/%3E%3Crect x='27' y='60' width='6' height='10' rx='2' fill='%23fcfaf2'/%3E%3Crect x='36' y='54' width='6' height='16' rx='2' fill='%23fcfaf2'/%3E%3Crect x='45' y='47' width='6' height='23' rx='2' fill='%23fcfaf2'/%3E%3C/svg%3E">
-<title>Sổ Tài Chính v1.6 — Quản Lý Dòng Tiền Cá Nhân (iOS)</title>
+<title>Sổ Tài Chính v1.7 — Quản Lý Dòng Tiền Cá Nhân (iOS)</title>
 <style>
 :root {
 --bg-base: #12100e;
@@ -456,7 +456,7 @@ min-height: 38px; line-height: 1.25;
 <div class="brand-icon"><img src="icon-192.png" alt="Logo"></div>
 <div style="min-width:0;">
 <div class="brand-name">Sổ Tài Chính</div>
-<div style="font-size:0.7rem; color:var(--text-secondary); font-weight:700;" id="headerSubStatus">v1.6 • iOS Offline</div>
+<div style="font-size:0.7rem; color:var(--text-secondary); font-weight:700;" id="headerSubStatus">v1.7 • iOS Offline</div>
 </div>
 </div>
 <div class="header-actions">
@@ -625,7 +625,8 @@ min-height: 38px; line-height: 1.25;
 </label>
 <div style="display:flex; gap:0.3rem; flex-wrap:wrap;">
 <button type="button" class="btn btn-primary btn-xs" id="btnLedgerExportImg">🖼️ Ảnh</button>
-<button type="button" class="btn btn-emerald btn-xs" id="btnLedgerExportCsv">📊 CSV</button>
+<button type="button" class="btn btn-emerald btn-xs" id="btnLedgerExportXlsx">📗 Excel</button>
+<button type="button" class="btn btn-ghost btn-xs" id="btnLedgerExportCsv">📊 CSV</button>
 <button type="button" class="btn btn-ghost btn-xs" id="btnLedgerCopyTxt">📋 Copy</button>
 <button type="button" class="btn btn-ghost btn-xs" id="btnLedgerPrintPdf">🖨️ PDF</button>
 </div>
@@ -710,7 +711,8 @@ min-height: 38px; line-height: 1.25;
 </div>
 <div style="display:flex; gap:0.32rem;">
 <button type="button" class="btn btn-primary btn-xs" id="btnExportPeriodPng">🖼️ Ảnh Kỳ</button>
-<button type="button" class="btn btn-emerald btn-xs" id="btnExportPeriodCsv">📊 CSV</button>
+<button type="button" class="btn btn-emerald btn-xs" id="btnExportPeriodXlsx">📗 Excel</button>
+<button type="button" class="btn btn-ghost btn-xs" id="btnExportPeriodCsv">📊 CSV</button>
 <button type="button" class="btn btn-ghost btn-xs" id="btnExportPeriodPdf">🖨️ PDF</button>
 </div>
 </div>
@@ -1153,6 +1155,60 @@ min-height: 38px; line-height: 1.25;
 </div>
 </div>
 </div>
+<div class="sheet-backdrop" id="excelExportSheet" style="z-index:112;">
+<div class="sheet-panel">
+<div class="sheet-handle"></div>
+<div class="sheet-head">
+<div><strong style="font-size:0.95rem;">📗 Xuất Báo Cáo Excel (.XLSX)</strong><div id="xlsSheetSub" style="font-size:0.72rem; color:var(--text-secondary);">2 Sheet • Công thức động • 100% Offline</div></div>
+<button type="button" class="btn btn-ghost btn-xs" data-close-sheet="excelExportSheet">✕ Đóng</button>
+</div>
+<div class="sheet-body">
+<div>
+<div style="font-size:0.74rem; font-weight:800; color:var(--text-secondary); margin-bottom:0.34rem;">📌 Phạm vi dữ liệu xuất</div>
+<div class="seg-tabs" id="xlsScopeTabs" style="width:100%; display:grid; grid-template-columns:1fr 1fr;">
+<button type="button" class="seg-tab-btn active" data-xscope="period">📅 Kỳ báo cáo</button>
+<button type="button" class="seg-tab-btn" data-xscope="filtered">🔍 Bộ lọc Sổ hiện tại</button>
+</div>
+</div>
+<div>
+<div style="font-size:0.74rem; font-weight:800; color:var(--text-secondary); margin-bottom:0.34rem;">⚖️ Xử lý Vay / Mượn / Chuyển ví</div>
+<div style="display:flex; flex-direction:column; gap:0.38rem;" id="xlsDebtModeWrap">
+<button type="button" class="wp-card active" data-xdmode="separate" style="padding:0.55rem 0.68rem;">
+<div class="wp-mid">
+<div class="wp-name" style="font-size:0.83rem;">✨ Tách riêng khỏi Tổng Thu / Chi (Khuyên dùng)</div>
+<div class="wp-meta">Thu/Chi phản ánh đúng thực tế • Vẫn tính đủ vào Số dư đầu/cuối kỳ</div>
+</div>
+<span class="wp-check">✓</span>
+</button>
+<button type="button" class="wp-card" data-xdmode="merge" style="padding:0.55rem 0.68rem;">
+<div class="wp-mid">
+<div class="wp-name" style="font-size:0.83rem;">📋 Gộp dòng tiền vào cột Thu / Chi (Giống mẫu sổ cũ)</div>
+<div class="wp-meta">Đi vay &amp; Thu nợ vào cột Thu • Cho vay &amp; Trả nợ vào cột Chi</div>
+</div>
+<span class="wp-check">✓</span>
+</button>
+</div>
+</div>
+<label style="display:inline-flex; align-items:center; gap:0.4rem; font-size:0.8rem; font-weight:700;">
+<input type="checkbox" id="chkXlsIncludeExcl" style="width:17px; height:17px; accent-color:var(--accent);">
+<span>Bao gồm giao dịch đánh dấu "Không tính vào báo cáo"</span>
+</label>
+<div class="card" style="margin-bottom:0; padding:0.68rem; background:var(--bg-elevated);">
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.42rem;">
+<span style="font-size:0.73rem; font-weight:800; color:var(--accent);" id="xlsPrevScopeTxt">—</span>
+<span class="badge badge-muted" id="xlsPrevCountBadge">0 GD</span>
+</div>
+<div class="kpi-grid-2" style="gap:0.4rem;">
+<div class="sum-tile" style="background:var(--bg-surface);"><div class="sum-tile-lbl">Số dư đầu kỳ</div><div class="sum-tile-val mono" id="xlsPrevOpen">0 ₫</div></div>
+<div class="sum-tile" style="background:var(--bg-surface);"><div class="sum-tile-lbl">Số dư cuối kỳ</div><div class="sum-tile-val mono" id="xlsPrevClose">0 ₫</div></div>
+<div class="sum-tile" style="background:var(--bg-surface);"><div class="sum-tile-lbl">📈 Tổng Thu</div><div class="sum-tile-val mono" id="xlsPrevInc" style="color:var(--emerald);">+0 ₫</div></div>
+<div class="sum-tile" style="background:var(--bg-surface);"><div class="sum-tile-lbl">📉 Tổng Chi</div><div class="sum-tile-val mono" id="xlsPrevExp" style="color:var(--rose);">−0 ₫</div></div>
+</div>
+</div>
+<button type="button" class="btn btn-emerald" id="btnRunExcelExport" style="width:100%;">⬇️ Xuất file Excel (.xlsx) — 2 Sheet</button>
+</div>
+</div>
+</div>
 <div class="sheet-backdrop" id="imageReportSheet" style="z-index:110;">
 <div class="sheet-panel">
 <div class="sheet-handle"></div>
@@ -1225,7 +1281,7 @@ min-height: 38px; line-height: 1.25;
 <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
 <div>
 <div style="font-size:0.84rem; font-weight:800;">📲 Phiên Bản &amp; Cập Nhật</div>
-<div id="appVersionInfo" style="font-size:0.72rem; color:var(--text-secondary);">Phiên bản v1.6 • iOS Offline</div>
+<div id="appVersionInfo" style="font-size:0.72rem; color:var(--text-secondary);">Phiên bản v1.7 • iOS Offline</div>
 </div>
 <button type="button" class="btn btn-ghost btn-sm" id="btnCheckAppUpdate">🔄 Kiểm tra cập nhật</button>
 </div>
@@ -1262,8 +1318,8 @@ min-height: 38px; line-height: 1.25;
 <script>
 (function() {
 'use strict';
-const APP_VERSION = '1.6';
-const APP_CACHE_NAME = 'so-tai-chinh-ios-v1.6';
+const APP_VERSION = '1.7';
+const APP_CACHE_NAME = 'so-tai-chinh-ios-v1.7';
 const STORAGE_KEY = 'SO_TAI_CHINH_MOBILE_V1';
 const IS_IOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const IDB_NAME = 'SoTaiChinhIOSMirrorDB';
@@ -1977,7 +2033,7 @@ return false;
 let lastBackPressAt = 0;
 const SHEET_PRIORITY = [
 'confirmSheet', 'iconPickerSheet', 'reorderWalletsSheet', 'walletPickerSheet',
-'imageReportSheet', 'monthlyBudgetSheet', 'editCatSheet', 'accumContribSheet',
+'excelExportSheet', 'imageReportSheet', 'monthlyBudgetSheet', 'editCatSheet', 'accumContribSheet',
 'accumSheet', 'savingsSheet', 'reconcileSheet', 'walletSheet', 'periodSheet',
 'settingsSheet', 'txEditorSheet'
 ];
@@ -2985,7 +3041,7 @@ drawRRect(ctx, PAD+14, ty+20, IN-28, 7, 3.5); ctx.fillStyle=P.track; ctx.fill();
 drawRRect(ctx, PAD+14, ty+20, Math.max(8, Math.round(((IN-28)*pct)/100)), 7, 3.5); ctx.fillStyle=P.exp; ctx.fill();
 ty += 42;
 });
-ctx.textAlign='left'; ctx.fillStyle=P.muted; ctx.font=`600 11px ${FS}`; ctx.fillText('Sổ Tài Chính v1.6 • 100% Offline', PAD, H-PAD-16);
+ctx.textAlign='left'; ctx.fillStyle=P.muted; ctx.font=`600 11px ${FS}`; ctx.fillText('Sổ Tài Chính v1.7 • 100% Offline', PAD, H-PAD-16);
 return { canvas: cv, name: `Bao_Cao_Ky_${pCtx.slug}_${getLocalDateStr(0)}.png`, sub: `${pCtx.label} • ${pCtx.txs.length} GD` };
 }
 if (mode === 'debt' && activeDebtObj) {
@@ -3024,7 +3080,7 @@ ry += 40;
 if (idx < rows.length - 1 || extra > 0) { ctx.fillStyle=P.border; ctx.fillRect(PAD+1, ry-1, IN-2, 1); }
 });
 if (extra > 0) { ctx.textAlign='center'; ctx.fillStyle=P.muted; ctx.font=`700 11.5px ${FS}`; ctx.fillText(`... và ${extra} giao dịch khác (dùng Copy hoặc CSV để xem đủ)`, W/2, ry+8); }
-ctx.textAlign='left'; ctx.fillStyle=P.muted; ctx.font=`600 11px ${FS}`; ctx.fillText('Sổ Tài Chính v1.6 • Đối soát công nợ', PAD, H-PAD-16);
+ctx.textAlign='left'; ctx.fillStyle=P.muted; ctx.font=`600 11px ${FS}`; ctx.fillText('Sổ Tài Chính v1.7 • Đối soát công nợ', PAD, H-PAD-16);
 return { canvas: cv, name: `Doi_Soat_${slugifyVN(p.person)}_${getLocalDateStr(0)}.png`, sub: `Đối soát: ${p.person} • ${p.txCount} GD` };
 }
 const fCtx = getFilteredLedgerContext();
@@ -3060,7 +3116,7 @@ ry += 38;
 if (idx < txs.length - 1 || extra > 0) { ctx.fillStyle=P.border; ctx.fillRect(PAD+1, ry-1, IN-2, 1); }
 });
 if (extra > 0) { ctx.textAlign='center'; ctx.fillStyle=P.muted; ctx.font=`700 11.5px ${FS}`; ctx.fillText(`+ ${extra} giao dịch khác (xuất .CSV để xem toàn bộ ${fCtx.exportTxs.length} GD)`, W/2, ry+8); }
-ctx.textAlign='left'; ctx.fillStyle=P.muted; ctx.font=`600 11px ${FS}`; ctx.fillText('Sổ Tài Chính v1.6 • 100% Offline', PAD, H-PAD-16);
+ctx.textAlign='left'; ctx.fillStyle=P.muted; ctx.font=`600 11px ${FS}`; ctx.fillText('Sổ Tài Chính v1.7 • 100% Offline', PAD, H-PAD-16);
 return { canvas: cv, name: `So_Thu_Chi_${fCtx.slug}_${getLocalDateStr(0)}.png`, sub: `${fCtx.periodLabel} • ${fCtx.exportTxs.length} GD` };
 }
 function openImageReport(mode, debtObj) {
@@ -3074,6 +3130,491 @@ activeImgCanvas = built.canvas; activeImgName = built.name;
 if ($id('imgRepPreview')) $id('imgRepPreview').src = activeImgCanvas.toDataURL('image/png');
 setText('imgRepSub', built.sub);
 document.querySelectorAll('#imgThemeTabs .seg-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.itheme === activeImgTheme));
+}
+function xmlEsc(str) {
+return String(str == null ? '' : str)
+.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+.replace(/"/g, '&quot;').replace(/'/g, '&apos;')
+.replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '');
+}
+const XLSX_CRC_TABLE = (function() {
+const t = new Uint32Array(256);
+for (let i = 0; i < 256; i++) {
+let c = i;
+for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+t[i] = c >>> 0;
+}
+return t;
+})();
+function xlsxCrc32(bytes) {
+let c = 0xFFFFFFFF;
+for (let i = 0; i < bytes.length; i++) c = XLSX_CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+return (c ^ 0xFFFFFFFF) >>> 0;
+}
+function xlsxBuildZip(entries) {
+const enc = new TextEncoder();
+const localParts = [], centralParts = [];
+let offset = 0;
+const now = new Date();
+const dosTime = ((now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1)) & 0xFFFF;
+const dosDate = (((Math.max(1980, now.getFullYear()) - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate()) & 0xFFFF;
+entries.forEach(ent => {
+const nameBytes = enc.encode(ent.name);
+const dataBytes = (ent.data instanceof Uint8Array) ? ent.data : enc.encode(String(ent.data || ''));
+const crc = xlsxCrc32(dataBytes);
+const len = dataBytes.length;
+const lh = new Uint8Array(30 + nameBytes.length);
+const lv = new DataView(lh.buffer);
+lv.setUint32(0, 0x04034b50, true);
+lv.setUint16(4, 20, true);
+lv.setUint16(6, 0x0800, true);
+lv.setUint16(8, 0, true);
+lv.setUint16(10, dosTime, true);
+lv.setUint16(12, dosDate, true);
+lv.setUint32(14, crc, true);
+lv.setUint32(18, len, true);
+lv.setUint32(22, len, true);
+lv.setUint16(26, nameBytes.length, true);
+lv.setUint16(28, 0, true);
+lh.set(nameBytes, 30);
+localParts.push(lh, dataBytes);
+const ch = new Uint8Array(46 + nameBytes.length);
+const cv = new DataView(ch.buffer);
+cv.setUint32(0, 0x02014b50, true);
+cv.setUint16(4, 20, true);
+cv.setUint16(6, 20, true);
+cv.setUint16(8, 0x0800, true);
+cv.setUint16(10, 0, true);
+cv.setUint16(12, dosTime, true);
+cv.setUint16(14, dosDate, true);
+cv.setUint32(16, crc, true);
+cv.setUint32(20, len, true);
+cv.setUint32(24, len, true);
+cv.setUint16(28, nameBytes.length, true);
+cv.setUint16(30, 0, true);
+cv.setUint16(32, 0, true);
+cv.setUint16(34, 0, true);
+cv.setUint16(36, 0, true);
+cv.setUint32(38, 0, true);
+cv.setUint32(42, offset, true);
+ch.set(nameBytes, 46);
+centralParts.push(ch);
+offset += lh.length + len;
+});
+const cdSize = centralParts.reduce((s, a) => s + a.length, 0);
+const eocd = new Uint8Array(22);
+const ev = new DataView(eocd.buffer);
+ev.setUint32(0, 0x06054b50, true);
+ev.setUint16(4, 0, true);
+ev.setUint16(6, 0, true);
+ev.setUint16(8, entries.length, true);
+ev.setUint16(10, entries.length, true);
+ev.setUint32(12, cdSize, true);
+ev.setUint32(16, offset, true);
+ev.setUint16(20, 0, true);
+const totalLen = offset + cdSize + 22;
+const outBuf = new Uint8Array(totalLen);
+let pos = 0;
+localParts.forEach(p => { outBuf.set(p, pos); pos += p.length; });
+centralParts.forEach(p => { outBuf.set(p, pos); pos += p.length; });
+outBuf.set(eocd, pos);
+return outBuf;
+}
+function xlsxColRef(idx) {
+let s = '', n = idx;
+while (n > 0) { const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); }
+return s;
+}
+function xlsxCellStr(colIdx, rowIdx, val, styleId) {
+return `<c r="${xlsxColRef(colIdx)}${rowIdx}" t="inlineStr" s="${styleId||0}"><is><t>${xmlEsc(val)}</t></is></c>`;
+}
+function xlsxCellNum(colIdx, rowIdx, val, styleId) {
+const num = Number.isFinite(Number(val)) ? Number(val) : 0;
+return `<c r="${xlsxColRef(colIdx)}${rowIdx}" s="${styleId||0}"><v>${num}</v></c>`;
+}
+function xlsxCellFormula(colIdx, rowIdx, formula, cachedVal, styleId, isStrRes) {
+const tAttr = isStrRes ? ' t="str"' : '';
+const vTag = cachedVal !== undefined ? `<v>${isStrRes ? xmlEsc(cachedVal) : (Number.isFinite(Number(cachedVal)) ? Number(cachedVal) : 0)}</v>` : '';
+return `<c r="${xlsxColRef(colIdx)}${rowIdx}"${tAttr} s="${styleId||0}"><f>${xmlEsc(formula)}</f>${vTag}</c>`;
+}
+function xlsxBuildStylesXml() {
+return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+<numFmts count="3">
+<numFmt numFmtId="164" formatCode="#,##0;-#,##0;&quot;&quot;"/>
+<numFmt numFmtId="165" formatCode="#,##0;[Red]-#,##0;0"/>
+<numFmt numFmtId="166" formatCode="0.0%"/>
+</numFmts>
+<fonts count="10">
+<font><sz val="10"/><color rgb="FF1F2937"/><name val="Arial"/></font>
+<font><b/><sz val="15"/><color rgb="FF0F172A"/><name val="Arial"/></font>
+<font><i/><sz val="10"/><color rgb="FF475569"/><name val="Arial"/></font>
+<font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Arial"/></font>
+<font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Arial"/></font>
+<font><b/><sz val="10"/><color rgb="FF334155"/><name val="Arial"/></font>
+<font><b/><sz val="12"/><color rgb="FF0F172A"/><name val="Arial"/></font>
+<font><b/><sz val="12"/><color rgb="FF047857"/><name val="Arial"/></font>
+<font><b/><sz val="12"/><color rgb="FFBE123C"/><name val="Arial"/></font>
+<font><b/><sz val="10"/><color rgb="FF047857"/><name val="Arial"/></font>
+</fonts>
+<fills count="9">
+<fill><patternFill patternType="none"/></fill>
+<fill><patternFill patternType="gray125"/></fill>
+<fill><patternFill patternType="solid"><fgColor rgb="FF1E293B"/></patternFill></fill>
+<fill><patternFill patternType="solid"><fgColor rgb="FF334155"/></patternFill></fill>
+<fill><patternFill patternType="solid"><fgColor rgb="FFF8FAFC"/></patternFill></fill>
+<fill><patternFill patternType="solid"><fgColor rgb="FFECFDF5"/></patternFill></fill>
+<fill><patternFill patternType="solid"><fgColor rgb="FFFFF1F2"/></patternFill></fill>
+<fill><patternFill patternType="solid"><fgColor rgb="FFE2E8F0"/></patternFill></fill>
+<fill><patternFill patternType="solid"><fgColor rgb="FFFFFBEB"/></patternFill></fill>
+</fills>
+<borders count="4">
+<border><left/><right/><top/><bottom/><diagonal/></border>
+<border><left style="thin"><color rgb="FFE2E8F0"/></left><right style="thin"><color rgb="FFE2E8F0"/></right><top style="thin"><color rgb="FFE2E8F0"/></top><bottom style="thin"><color rgb="FFE2E8F0"/></bottom><diagonal/></border>
+<border><left style="thin"><color rgb="FFCBD5E1"/></left><right style="thin"><color rgb="FFCBD5E1"/></right><top style="thin"><color rgb="FFCBD5E1"/></top><bottom style="thin"><color rgb="FFCBD5E1"/></bottom><diagonal/></border>
+<border><left style="thin"><color rgb="FFCBD5E1"/></left><right style="thin"><color rgb="FFCBD5E1"/></right><top style="medium"><color rgb="FF475569"/></top><bottom style="medium"><color rgb="FF475569"/></bottom><diagonal/></border>
+</borders>
+<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+<cellXfs count="26">
+<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf>
+<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf>
+<xf numFmtId="0" fontId="3" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf>
+<xf numFmtId="0" fontId="4" fillId="3" borderId="2" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+<xf numFmtId="0" fontId="4" fillId="3" borderId="2" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center" wrapText="1"/></xf>
+<xf numFmtId="0" fontId="4" fillId="3" borderId="2" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>
+<xf numFmtId="0" fontId="5" fillId="4" borderId="2" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf>
+<xf numFmtId="165" fontId="6" fillId="4" borderId="2" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+<xf numFmtId="165" fontId="7" fillId="5" borderId="2" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+<xf numFmtId="165" fontId="8" fillId="6" borderId="2" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+<xf numFmtId="166" fontId="6" fillId="8" borderId="2" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf>
+<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+<xf numFmtId="164" fontId="9" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+<xf numFmtId="164" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+<xf numFmtId="165" fontId="5" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+<xf numFmtId="0" fontId="0" fillId="4" borderId="1" xfId="0" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf>
+<xf numFmtId="0" fontId="0" fillId="4" borderId="1" xfId="0" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+<xf numFmtId="164" fontId="9" fillId="4" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+<xf numFmtId="164" fontId="0" fillId="4" borderId="1" xfId="0" applyNumberFormat="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+<xf numFmtId="165" fontId="5" fillId="4" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+<xf numFmtId="0" fontId="5" fillId="7" borderId="3" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf>
+<xf numFmtId="165" fontId="7" fillId="7" borderId="3" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+<xf numFmtId="165" fontId="8" fillId="7" borderId="3" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+<xf numFmtId="166" fontId="5" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+</cellXfs>
+<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>
+</styleSheet>`;
+}
+function splitCatParentChildForExcel(catStr, txType) {
+const raw = String(catStr || '').trim();
+const tree = state.financeCategoryTree || [];
+const byId = {};
+tree.forEach(n => { byId[n.id] = n; });
+const stripEm = (s) => { const sp = splitLeadingEmojiStr(s); return (sp.rest || s || '').trim(); };
+const rawClean = stripEm(raw).toLowerCase();
+let hit = tree.find(n => (n.type === txType) && (formatCatLabel(n).trim() === raw || stripEm(n.name).toLowerCase() === rawClean));
+if (!hit) hit = tree.find(n => formatCatLabel(n).trim() === raw || stripEm(n.name).toLowerCase() === rawClean);
+if (hit) {
+if (hit.parentId && byId[hit.parentId]) {
+return { parent: stripEm(byId[hit.parentId].name) || 'Khác', child: stripEm(hit.name) || 'Khác' };
+}
+const nm = stripEm(hit.name) || 'Khác';
+return { parent: nm, child: nm };
+}
+const fallbackParent = (FIN_TX_META[txType] && FIN_TX_META[txType].label) || 'Khác';
+const cleanChild = stripEm(raw) || fallbackParent;
+return { parent: fallbackParent, child: cleanChild };
+}
+function getTxNetEffectForWallets(tx, walletSet) {
+const amt = Math.round(Math.max(0, safeFiniteNum(tx.amount, 0)));
+const inW = !!(tx.walletId && walletSet.has(tx.walletId));
+const inTW = !!(tx.toWalletId && walletSet.has(tx.toWalletId));
+if (tx.type === 'income' || tx.type === 'borrow' || tx.type === 'debt_collect') return inW ? amt : 0;
+if (tx.type === 'expense' || tx.type === 'lend' || tx.type === 'debt_repay') return inW ? -amt : 0;
+if (tx.type === 'transfer') return (inTW ? amt : 0) - (inW ? amt : 0);
+if (tx.type === 'invest') {
+const targetW = tx.toWalletId || 'w_invest';
+const inTarget = walletSet.has(targetW);
+if (targetW !== tx.walletId) return (inTarget ? amt : 0) - (inW ? amt : 0);
+return inW ? amt : 0;
+}
+return 0;
+}
+let xlsExportOpts = { scope: 'period', debtMode: 'separate', includeExcluded: false };
+function prepareExcelExportDataset(opts) {
+const cfg = state.financeConfig;
+const scope = (opts && opts.scope) || 'period';
+const debtMode = (opts && opts.debtMode) || 'separate';
+const includeExcl = !!(opts && opts.includeExcluded);
+let baseTxs = [], periodLabel = '', slug = '', scopeWalletLabel = 'Tất cả ví (tính tổng TS)';
+let walletIds = [];
+if (scope === 'filtered') {
+const fCtx = getFilteredLedgerContext();
+baseTxs = includeExcl ? fCtx.matched.slice() : fCtx.matched.filter(t => !t.excludeReport);
+periodLabel = fCtx.periodLabel;
+slug = 'Loc_' + fCtx.slug;
+if (cfg.walletFilter && cfg.walletFilter !== 'all') {
+walletIds = [cfg.walletFilter];
+const wObj = (state.wallets || []).find(w => w.id === cfg.walletFilter);
+scopeWalletLabel = wObj ? getWalletDisplayInfo(wObj).label : 'Ví đã chọn';
+}
+} else {
+const pCtx = getActivePeriodContext();
+baseTxs = includeExcl ? pCtx.txs.slice() : pCtx.txs.filter(t => !t.excludeReport);
+periodLabel = pCtx.label;
+slug = pCtx.slug;
+}
+if (walletIds.length === 0) {
+const incWals = (state.wallets || []).filter(w => w.includeInTotal !== false);
+walletIds = (incWals.length > 0 ? incWals : (state.wallets || [])).map(w => w.id);
+}
+const walletSet = new Set(walletIds);
+const wMap = {}; (state.wallets || []).forEach(w => { wMap[w.id] = w; });
+const chrono = baseTxs.slice().sort(compareTxAsc);
+const firstTx = chrono[0] || null;
+const lastTx = chrono[chrono.length - 1] || null;
+let openingBalance = 0;
+(state.wallets || []).forEach(w => { if (walletSet.has(w.id)) openingBalance += Math.round(safeFiniteNum(w.initBalance, 0)); });
+if (firstTx) {
+const includedIdSet = new Set(chrono.map(t => t.id));
+(state.finances || []).forEach(tx => {
+if (includedIdSet.has(tx.id)) return;
+if (compareTxAsc(tx, firstTx) < 0) openingBalance += getTxNetEffectForWallets(tx, walletSet);
+});
+}
+let running = openingBalance, totalInc = 0, totalExp = 0, nonOpNet = 0;
+const activeDays = new Set();
+let maxExpAmt = 0, maxExpLabel = '—';
+const catAggMap = {};
+const rowsChrono = chrono.map(tx => {
+const net = getTxNetEffectForWallets(tx, walletSet);
+running += net;
+const amt = Math.round(Math.max(0, safeFiniteNum(tx.amount, 0)));
+let colThu = 0, colChi = 0;
+if (debtMode === 'merge') {
+if (net > 0) colThu = net;
+else if (net < 0) colChi = Math.abs(net);
+} else {
+if (tx.type === 'income') colThu = amt;
+else if (tx.type === 'expense') colChi = amt;
+else nonOpNet += net;
+}
+totalInc += colThu;
+totalExp += colChi;
+if (colChi > 0) {
+if (tx.date) activeDays.add(tx.date);
+if (colChi > maxExpAmt) { maxExpAmt = colChi; maxExpLabel = tx.desc || tx.category || 'Chi tiêu'; }
+}
+const pc = splitCatParentChildForExcel(tx.category, tx.type);
+if (colThu > 0 || colChi > 0) {
+const grp = colChi > 0 ? 'Chi' : 'Thu';
+const val = colChi > 0 ? colChi : colThu;
+const key = `${grp}||${pc.parent}||${pc.child}`;
+if (!catAggMap[key]) catAggMap[key] = { grp, parent: pc.parent, child: pc.child, count: 0, total: 0 };
+catAggMap[key].count += 1;
+catAggMap[key].total += val;
+}
+const wObj = wMap[tx.walletId], twObj = wMap[tx.toWalletId];
+let walName = wObj ? getWalletDisplayInfo(wObj).label : 'Ví';
+if ((tx.type === 'transfer' || tx.type === 'invest') && twObj) walName += ` -> ${getWalletDisplayInfo(twObj).label}`;
+let descOut = tx.desc || '';
+if (debtMode === 'separate' && colThu === 0 && colChi === 0 && amt > 0) {
+const tag = `[${(FIN_TX_META[tx.type]?.label || tx.type)} ${formatDotsNumber(amt)} VND]`;
+descOut = descOut ? `${tag} ${descOut}` : tag;
+}
+return {
+tx, dateFmt: fmtDMY(tx.date), timeStr: tx.time || '',
+typeLabel: (FIN_TX_META[tx.type] && FIN_TX_META[tx.type].label) || tx.type,
+walName, colThu, colChi, runningBalance: running,
+parentCat: pc.parent, childCat: pc.child,
+person: tx.person || '', event: tx.event || '', desc: descOut
+};
+});
+const rowsDesc = rowsChrono.slice().reverse();
+const closingBalance = running;
+const catSummary = Object.values(catAggMap).sort((a, b) => (a.grp === b.grp ? b.total - a.total : (a.grp === 'Chi' ? -1 : 1)));
+const dateRangeStr = (firstTx && lastTx) ? `Từ ngày ${fmtDMY(firstTx.date)} đến ngày ${fmtDMY(lastTx.date)}` : periodLabel;
+return {
+scope, debtMode, includeExcl, periodLabel, dateRangeStr, slug, scopeWalletLabel,
+txCount: rowsDesc.length, openingBalance, totalInc, totalExp, nonOpNet, closingBalance,
+activeDayCount: activeDays.size, avgDailyExp: activeDays.size > 0 ? Math.round(totalExp / activeDays.size) : 0,
+saveRate: totalInc > 0 ? Math.max(0, (totalInc - totalExp) / totalInc) : 0,
+maxExpAmt, maxExpLabel, catSummary, rowsDesc
+};
+}
+function generateExcelXlsxBytes(ds) {
+const S2_NAME = 'Bảng Kê Thu Chi';
+const S1_NAME = 'Tổng Quan & Phân Tích';
+const s2Ref = `'${S2_NAME}'`;
+const rowCount = ds.rowsDesc.length;
+const dataStartRow = 10;
+const dataEndRow = dataStartRow + Math.max(1, rowCount) - 1;
+const totalRow2 = dataEndRow + 1;
+const s2Rows = [];
+const s2Merges = ['A1:M1', 'A2:M2', 'A4:B4', 'D4:E4', 'A5:B5', 'D5:E5', 'G4:H4', 'G5:H5'];
+s2Rows.push(`<row r="1" ht="26" customHeight="1">${xlsxCellStr(1, 1, 'SỔ TÀI CHÍNH — BẢNG KÊ THU CHI CHI TIẾT', 1)}</row>`);
+s2Rows.push(`<row r="2" ht="18" customHeight="1">${xlsxCellStr(1, 2, `${ds.dateRangeStr} • Phạm vi: ${ds.scopeWalletLabel} • ${ds.debtMode === 'separate' ? 'Tách riêng Vay/Nợ/Chuyển ví' : 'Gộp dòng tiền Vay/Nợ'} • Đơn vị: VND`, 2)}</row>`);
+s2Rows.push(`<row r="4" ht="22" customHeight="1">${xlsxCellStr(1, 4, 'Số dư đầu kỳ', 7)}${xlsxCellNum(3, 4, ds.openingBalance, 8)}${xlsxCellStr(4, 4, 'Tổng Thu trong kỳ', 7)}${xlsxCellFormula(6, 4, `SUM(F${dataStartRow}:F${dataEndRow})`, ds.totalInc, 9)}${xlsxCellStr(7, 4, 'Vay / Nợ / Chuyển ròng', 7)}${xlsxCellNum(9, 4, ds.nonOpNet, 8)}</row>`);
+s2Rows.push(`<row r="5" ht="22" customHeight="1">${xlsxCellStr(1, 5, 'Số dư cuối kỳ', 7)}${xlsxCellFormula(3, 5, `C4+F4-F5+I4`, ds.closingBalance, ds.closingBalance < 0 ? 10 : 8)}${xlsxCellStr(4, 5, 'Tổng Chi trong kỳ', 7)}${xlsxCellFormula(6, 5, `SUM(G${dataStartRow}:G${dataEndRow})`, ds.totalExp, 10)}${xlsxCellStr(7, 5, 'Chênh lệch Thu - Chi', 7)}${xlsxCellFormula(9, 5, `F4-F5`, ds.totalInc - ds.totalExp, (ds.totalInc - ds.totalExp) >= 0 ? 9 : 10)}</row>`);
+s2Rows.push(`<row r="7" ht="18" customHeight="1">${xlsxCellStr(1, 7, `Tổng số giao dịch: ${rowCount} • Xuất ngày ${fmtDMY(getLocalDateStr(0))} ${getLocalTimeStr()}`, 2)}</row>`);
+const headers2 = [
+['STT', 4], ['Ngày', 4], ['Giờ', 4], ['Loại GD', 4], ['Ví / Tài khoản', 6],
+['Số tiền thu', 5], ['Số tiền chi', 5], ['Số dư lũy kế', 5],
+['Hạng mục cha', 6], ['Hạng mục con', 6], ['Đối tượng', 6], ['Chuyến đi/Sự kiện', 6], ['Diễn giải', 6]
+];
+s2Rows.push(`<row r="9" ht="26" customHeight="1">${headers2.map((h, i) => xlsxCellStr(i + 1, 9, h[0], h[1])).join('')}</row>`);
+if (rowCount === 0) {
+s2Rows.push(`<row r="10" ht="20" customHeight="1">${xlsxCellStr(1, 10, 'Không có giao dịch nào trong kỳ đã chọn.', 12)}</row>`);
+} else {
+ds.rowsDesc.forEach((r, idx) => {
+const rn = dataStartRow + idx;
+const z = idx % 2 === 1;
+const sTxt = z ? 17 : 12, sCtr = z ? 18 : 13, sThu = z ? 19 : 14, sChi = z ? 20 : 15, sBal = z ? 21 : 16;
+s2Rows.push(`<row r="${rn}" ht="20" customHeight="1">` +
+xlsxCellNum(1, rn, idx + 1, sCtr) +
+xlsxCellStr(2, rn, r.dateFmt, sCtr) +
+xlsxCellStr(3, rn, r.timeStr, sCtr) +
+xlsxCellStr(4, rn, r.typeLabel, sCtr) +
+xlsxCellStr(5, rn, r.walName, sTxt) +
+xlsxCellNum(6, rn, r.colThu, sThu) +
+xlsxCellNum(7, rn, r.colChi, sChi) +
+xlsxCellNum(8, rn, r.runningBalance, sBal) +
+xlsxCellStr(9, rn, r.parentCat, sTxt) +
+xlsxCellStr(10, rn, r.childCat, sTxt) +
+xlsxCellStr(11, rn, r.person, sTxt) +
+xlsxCellStr(12, rn, r.event, sTxt) +
+xlsxCellStr(13, rn, r.desc, sTxt) +
+`</row>`);
+});
+}
+s2Rows.push(`<row r="${totalRow2}" ht="23" customHeight="1">` +
+xlsxCellStr(1, totalRow2, 'CỘNG PHÁT SINH KỲ', 22) +
+xlsxCellStr(2, totalRow2, '', 22) + xlsxCellStr(3, totalRow2, '', 22) +
+xlsxCellStr(4, totalRow2, `${rowCount} GD`, 22) + xlsxCellStr(5, totalRow2, '', 22) +
+xlsxCellFormula(6, totalRow2, `SUM(F${dataStartRow}:F${dataEndRow})`, ds.totalInc, 23) +
+xlsxCellFormula(7, totalRow2, `SUM(G${dataStartRow}:G${dataEndRow})`, ds.totalExp, 24) +
+xlsxCellNum(8, totalRow2, ds.closingBalance, 22) +
+xlsxCellStr(9, totalRow2, '', 22) + xlsxCellStr(10, totalRow2, '', 22) +
+xlsxCellStr(11, totalRow2, '', 22) + xlsxCellStr(12, totalRow2, '', 22) + xlsxCellStr(13, totalRow2, '', 22) +
+`</row>`);
+s2Merges.push(`A${totalRow2}:C${totalRow2}`);
+const s2Cols = [6, 12, 10, 12, 18, 15, 15, 16, 18, 20, 15, 16, 28];
+const sheet2Xml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+<sheetViews><sheetView workbookViewId="0"><pane ySplit="9" topLeftCell="A10" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>
+<sheetFormatPr defaultRowHeight="20"/>
+<cols>${s2Cols.map((w, i) => `<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')}</cols>
+<sheetData>${s2Rows.join('')}</sheetData>
+<autoFilter ref="A9:M${dataEndRow}"/>
+<mergeCells count="${s2Merges.length}">${s2Merges.map(m => `<mergeCell ref="${m}"/>`).join('')}</mergeCells>
+<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.2" footer="0.2"/>
+<pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/>
+</worksheet>`;
+const s1Rows = [];
+const s1Merges = ['A1:G1', 'A2:G2', 'A4:G4', 'A13:G13'];
+s1Rows.push(`<row r="1" ht="28" customHeight="1">${xlsxCellStr(1, 1, 'BÁO CÁO TỔNG QUAN & PHÂN TÍCH THU CHI', 1)}</row>`);
+s1Rows.push(`<row r="2" ht="18" customHeight="1">${xlsxCellStr(1, 2, `${ds.dateRangeStr} • Phạm vi: ${ds.scopeWalletLabel} • ${ds.debtMode === 'separate' ? 'Chuẩn kế toán (Tách Vay/Nợ)' : 'Gộp dòng tiền Vay/Nợ'} • Sổ Tài Chính v${APP_VERSION}`, 2)}</row>`);
+s1Rows.push(`<row r="4" ht="23" customHeight="1">${xlsxCellStr(1, 4, '1. CHỈ SỐ DÒNG TIỀN & ĐỐI SOÁT SỐ DƯ (Tự động liên kết Sheet Bảng Kê)', 3)}</row>`);
+s1Rows.push(`<row r="6" ht="22" customHeight="1">${xlsxCellStr(1, 6, 'Số dư đầu kỳ', 7)}${xlsxCellFormula(2, 6, `${s2Ref}!C4`, ds.openingBalance, 8)}${xlsxCellStr(4, 6, 'Tỷ lệ tiết kiệm kỳ', 7)}${xlsxCellFormula(5, 6, `IF(B7>0,MAX(0,(B7-B8)/B7),0)`, ds.saveRate, 11)}</row>`);
+s1Rows.push(`<row r="7" ht="22" customHeight="1">${xlsxCellStr(1, 7, 'Tổng Thu trong kỳ', 7)}${xlsxCellFormula(2, 7, `${s2Ref}!F4`, ds.totalInc, 9)}${xlsxCellStr(4, 7, 'Số ngày có phát sinh chi', 7)}${xlsxCellNum(5, 7, ds.activeDayCount, 8)}</row>`);
+s1Rows.push(`<row r="8" ht="22" customHeight="1">${xlsxCellStr(1, 8, 'Tổng Chi trong kỳ', 7)}${xlsxCellFormula(2, 8, `${s2Ref}!F5`, ds.totalExp, 10)}${xlsxCellStr(4, 8, 'Chi tiêu trung bình / ngày', 7)}${xlsxCellFormula(5, 8, `IF(E7>0,ROUND(B8/E7,0),0)`, ds.avgDailyExp, 10)}</row>`);
+s1Rows.push(`<row r="9" ht="22" customHeight="1">${xlsxCellStr(1, 9, 'Chênh lệch Thu - Chi', 7)}${xlsxCellFormula(2, 9, `B7-B8`, ds.totalInc - ds.totalExp, (ds.totalInc - ds.totalExp) >= 0 ? 9 : 10)}${xlsxCellStr(4, 9, 'Khoản chi lớn nhất', 7)}${xlsxCellNum(5, 9, ds.maxExpAmt, 10)}${xlsxCellStr(6, 9, ds.maxExpLabel, 12)}</row>`);
+s1Rows.push(`<row r="10" ht="22" customHeight="1">${xlsxCellStr(1, 10, 'Vay / Nợ / Chuyển ví ròng', 7)}${xlsxCellFormula(2, 10, `${s2Ref}!I4`, ds.nonOpNet, 8)}${xlsxCellStr(4, 10, 'Tổng số giao dịch kỳ', 7)}${xlsxCellNum(5, 10, ds.txCount, 8)}</row>`);
+const checkFormula = rowCount > 0 ? `IF(ROUND(B11-${s2Ref}!H10,0)=0,"✓ Khớp 100%","Kiểm tra")` : `"✓ Khớp 100%"`;
+s1Rows.push(`<row r="11" ht="24" customHeight="1">${xlsxCellStr(1, 11, 'Số dư cuối kỳ', 22)}${xlsxCellFormula(2, 11, `B6+B7-B8+B10`, ds.closingBalance, ds.closingBalance < 0 ? 24 : 23)}${xlsxCellStr(4, 11, 'Kiểm tra đối soát', 7)}${xlsxCellFormula(5, 11, checkFormula, '✓ Khớp 100%', 9, true)}</row>`);
+s1Rows.push(`<row r="13" ht="23" customHeight="1">${xlsxCellStr(1, 13, '2. PHÂN TÍCH TỔNG HỢP THEO HẠNG MỤC CHA → HẠNG MỤC CON (Công thức SUMIFS động)', 3)}</row>`);
+const h1 = [['Nhóm', 4], ['Hạng mục cha', 6], ['Hạng mục con', 6], ['Số GD', 4], ['Tổng tiền (VND)', 5], ['% Tỷ trọng', 5], ['Biểu đồ tỷ trọng', 6]];
+s1Rows.push(`<row r="14" ht="24" customHeight="1">${h1.map((x, i) => xlsxCellStr(i + 1, 14, x[0], x[1])).join('')}</row>`);
+const catStart = 15;
+if (ds.catSummary.length === 0) {
+s1Rows.push(`<row r="15" ht="20" customHeight="1">${xlsxCellStr(1, 15, 'Chưa có phát sinh Thu/Chi trong kỳ.', 12)}</row>`);
+} else {
+ds.catSummary.forEach((c, idx) => {
+const rn = catStart + idx;
+const z = idx % 2 === 1;
+const sTxt = z ? 17 : 12, sCtr = z ? 18 : 13, sMoney = c.grp === 'Thu' ? (z ? 19 : 14) : (z ? 20 : 15);
+const sumCol = c.grp === 'Thu' ? 'F' : 'G';
+const denomCell = c.grp === 'Thu' ? '$B$7' : '$B$8';
+const sumFormula = `SUMIFS(${s2Ref}!$${sumCol}$${dataStartRow}:$${sumCol}$${dataEndRow},${s2Ref}!$I$${dataStartRow}:$I$${dataEndRow},B${rn},${s2Ref}!$J$${dataStartRow}:$J$${dataEndRow},C${rn})`;
+const cntFormula = `COUNTIFS(${s2Ref}!$${sumCol}$${dataStartRow}:$${sumCol}$${dataEndRow},">0",${s2Ref}!$I$${dataStartRow}:$I$${dataEndRow},B${rn},${s2Ref}!$J$${dataStartRow}:$J$${dataEndRow},C${rn})`;
+const pctVal = (c.grp === 'Thu' ? ds.totalInc : ds.totalExp) > 0 ? (c.total / (c.grp === 'Thu' ? ds.totalInc : ds.totalExp)) : 0;
+const barCount = Math.max(0, Math.min(20, Math.round(pctVal * 20)));
+s1Rows.push(`<row r="${rn}" ht="20" customHeight="1">` +
+xlsxCellStr(1, rn, c.grp === 'Thu' ? '➕ Thu' : '➖ Chi', sCtr) +
+xlsxCellStr(2, rn, c.parent, sTxt) +
+xlsxCellStr(3, rn, c.child, sTxt) +
+xlsxCellFormula(4, rn, cntFormula, c.count, sCtr) +
+xlsxCellFormula(5, rn, sumFormula, c.total, sMoney) +
+xlsxCellFormula(6, rn, `IF(${denomCell}>0,E${rn}/${denomCell},0)`, pctVal, 25) +
+xlsxCellFormula(7, rn, `REPT("█",ROUND(F${rn}*20,0))`, '█'.repeat(barCount), sTxt, true) +
+`</row>`);
+});
+}
+const s1Cols = [26, 20, 22, 24, 18, 16, 24];
+const sheet1Xml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+<sheetViews><sheetView tabSelected="1" workbookViewId="0"/></sheetViews>
+<sheetFormatPr defaultRowHeight="20"/>
+<cols>${s1Cols.map((w, i) => `<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')}</cols>
+<sheetData>${s1Rows.join('')}</sheetData>
+<mergeCells count="${s1Merges.length}">${s1Merges.map(m => `<mergeCell ref="${m}"/>`).join('')}</mergeCells>
+<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.2" footer="0.2"/>
+<pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/>
+</worksheet>`;
+const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+<Default Extension="xml" ContentType="application/xml"/>
+<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
+<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+<Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>
+</Types>`;
+const rootRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
+</Relationships>`;
+const workbookXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+<sheets>
+<sheet name="${xmlEsc(S1_NAME)}" sheetId="1" r:id="rId1"/>
+<sheet name="${xmlEsc(S2_NAME)}" sheetId="2" r:id="rId2"/>
+</sheets>
+</workbook>`;
+const workbookRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>
+<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/>
+<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+</Relationships>`;
+return xlsxBuildZip([
+{ name: '[Content_Types].xml', data: contentTypesXml },
+{ name: '_rels/.rels', data: rootRelsXml },
+{ name: 'xl/workbook.xml', data: workbookXml },
+{ name: 'xl/_rels/workbook.xml.rels', data: workbookRelsXml },
+{ name: 'xl/styles.xml', data: xlsxBuildStylesXml() },
+{ name: 'xl/worksheets/sheet1.xml', data: sheet1Xml },
+{ name: 'xl/worksheets/sheet2.xml', data: sheet2Xml }
+]);
+}
+function refreshExcelExportPreview() {
+document.querySelectorAll('#xlsScopeTabs .seg-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.xscope === xlsExportOpts.scope));
+document.querySelectorAll('#xlsDebtModeWrap [data-xdmode]').forEach(c => c.classList.toggle('active', c.dataset.xdmode === xlsExportOpts.debtMode));
+if ($id('chkXlsIncludeExcl')) $id('chkXlsIncludeExcl').checked = !!xlsExportOpts.includeExcluded;
+const ds = prepareExcelExportDataset(xlsExportOpts);
+setText('xlsPrevScopeTxt', `${ds.periodLabel} • ${ds.scopeWalletLabel}`);
+setText('xlsPrevCountBadge', `${ds.txCount} GD`);
+setText('xlsPrevOpen', formatVNDMasked(ds.openingBalance));
+setText('xlsPrevClose', formatVNDMasked(ds.closingBalance));
+setText('xlsPrevInc', `+${formatVNDMasked(ds.totalInc)}`);
+setText('xlsPrevExp', `−${formatVNDMasked(ds.totalExp)}`);
+}
+function openExcelExportSheet(defaultScope) {
+xlsExportOpts.scope = defaultScope === 'filtered' ? 'filtered' : 'period';
+xlsExportOpts.includeExcluded = !!(state.financeConfig && state.financeConfig.exportIncludeExcluded);
+refreshExcelExportPreview();
+$id('excelExportSheet')?.classList.add('open');
 }
 function exportCsvTxs(txs, title, slug, includeSummary) {
 if (!txs || txs.length === 0) { showToast('Không có giao dịch nào để xuất CSV!', 'amber'); return; }
@@ -3483,6 +4024,33 @@ saveState(); renderAll();
 }));
 onEl('btnClearLedgerAllFilters', 'click', () => { Object.assign(state.financeConfig, { typeFilter:'all', walletFilter:'all', categoryFilter:'all', eventFilter:'all', dateFrom:'', dateTo:'' }); $id('ledgerSearchInput').value = ''; ledgerVisibleLimit = 40; saveState(); renderAll(); });
 onEl('btnLedgerExportImg', 'click', () => openImageReport('filtered'));
+onEl('btnLedgerExportXlsx', 'click', () => openExcelExportSheet('filtered'));
+onEl('btnExportPeriodXlsx', 'click', () => openExcelExportSheet('period'));
+document.querySelectorAll('#xlsScopeTabs .seg-tab-btn').forEach(b => b.addEventListener('click', () => {
+xlsExportOpts.scope = b.dataset.xscope;
+refreshExcelExportPreview();
+}));
+onEl('xlsDebtModeWrap', 'click', (e) => {
+const c = e.target.closest('[data-xdmode]');
+if (c) { xlsExportOpts.debtMode = c.dataset.xdmode; refreshExcelExportPreview(); }
+});
+onEl('chkXlsIncludeExcl', 'change', (e) => {
+xlsExportOpts.includeExcluded = e.target.checked;
+refreshExcelExportPreview();
+});
+onEl('btnRunExcelExport', 'click', () => {
+const ds = prepareExcelExportDataset(xlsExportOpts);
+if (ds.txCount === 0) { showToast('Không có giao dịch nào trong phạm vi này để xuất Excel!', 'amber'); return; }
+try {
+const bytes = generateExcelXlsxBytes(ds);
+const mime = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+const fname = `So_Tai_Chinh_Bao_Cao_${ds.slug}_${getLocalDateStr(0)}.xlsx`;
+$id('excelExportSheet')?.classList.remove('open');
+exportFileSmart(new Blob([bytes], { type: mime }), fname, mime);
+} catch (err) {
+showToast('Lỗi tạo file Excel, thử lại hoặc dùng nút CSV.', 'rose');
+}
+});
 onEl('btnLedgerExportCsv', 'click', () => { const c = getFilteredLedgerContext(); exportCsvTxs(c.exportTxs, c.periodLabel, 'Loc_' + c.slug, false); });
 onEl('btnLedgerCopyTxt', 'click', () => {
 const c = getFilteredLedgerContext();

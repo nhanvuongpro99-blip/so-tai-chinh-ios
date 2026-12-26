@@ -1,0 +1,26 @@
+================================================================================
+HƯỚNG DẪN CẬP NHẬT SỔ TÀI CHÍNH v1.7 LÊN IPHONE 13 (XUẤT BÁO CÁO EXCEL 2 SHEET)
+================================================================================
+
+BƯỚC 1: TẢI ĐÈ LÊN KHO GITHUB so-tai-chinh-ios (30 GIÂY)
+1. Giải nén tệp So_Tai_Chinh_iOS_PWA_v1.7.zip trên máy tính.
+2. Mở kho https://github.com/nhanvuongpro99-blip/so-tai-chinh-ios
+3. Bấm "Add file" -> "Upload files" -> kéo thả toàn bộ các tệp (tối thiểu index.html,
+   sw.js, manifest.json) -> bấm "Commit changes" -> chờ khoảng 1 phút.
+
+BƯỚC 2: LÊN ĐỜI v1.7 TRÊN IPHONE 13 CHỈ VỚI 1 CHẠM (KHÔNG MẤT DỮ LIỆU)
+1. Mở biểu tượng "Sổ Tài Chính" ngoài Màn hình chính iPhone 13 (đang có Wi-Fi/4G).
+2. Bấm ⚙️ Cài đặt -> bấm "🔄 Kiểm tra cập nhật".
+3. App tự tải bản v1.7 trong 2 giây mà không cần xóa/tạo lại icon!
+
+ĐIỂM MỚI BẢN v1.7:
+- Thêm nút "📗 Excel" ở cả màn hình Sổ và Báo cáo (chạy 100% Offline không cần mạng).
+- Xuất file .xlsx thật gồm 2 Sheet liên kết tự động bằng công thức động (SUM, SUMIFS,
+  COUNTIFS, IF, REPT):
+  + Sheet 1 "Tổng Quan & Phân Tích": 6 KPI đối soát, Tỷ lệ tiết kiệm, TB chi/ngày,
+    Bảng tổng hợp theo Hạng mục cha -> Hạng mục con + biểu đồ tỷ trọng.
+  + Sheet 2 "Bảng Kê Thu Chi": 13 cột có Số dư đầu kỳ -> Số dư lũy kế từng giao dịch ->
+    Số dư cuối kỳ, AutoFilter, Freeze Panes, sẵn sàng in A4 ngang.
+- Tùy chọn linh hoạt: Tách riêng Vay/Nợ/Chuyển ví (chuẩn kế toán) HOẶC Gộp dòng tiền
+  vào cột Thu/Chi giống mẫu sổ cũ.
+================================================================================
