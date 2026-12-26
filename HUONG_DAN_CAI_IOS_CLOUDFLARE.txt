@@ -1,0 +1,29 @@
+================================================================================
+HƯỚNG DẪN CÀI SỔ TÀI CHÍNH v1.5 LÊN IPHONE 13 QUA CLOUDFLARE PAGES + SAFARI
+(100% OFFLINE — DÙNG VĨNH VIỄN — KHÔNG CÀI PHẦN MỀM — KHÔNG VIRUS)
+================================================================================
+
+BƯỚC 1: TẠO TÀI KHOẢN CLOUDFLARE MIỄN PHÍ (1 PHÚT)
+- Vào https://dash.cloudflare.com/sign-up -> đăng ký bằng email + mật khẩu -> xác nhận email.
+
+BƯỚC 2: KÉO THẢ GÓI APP LÊN CLOUDFLARE PAGES (DIRECT UPLOAD)
+1. Trong bảng điều khiển Cloudflare, nhìn cột bên trái chọn:
+   Compute (Workers) -> Workers & Pages -> bấm "Create" -> chuyển sang tab "Pages" ->
+   chọn "Drag and drop your files" (hoặc "Direct Upload").
+2. Đặt tên dự án tùy ý (ví dụ: stc-iphone-2026) -> bấm "Create project".
+3. KÉO THẢ NGUYÊN TỆP "So_Tai_Chinh_iOS_PWA_v1.5.zip" vào ô tải lên -> bấm "Deploy site".
+   (Lưu ý: Cloudflare Pages hỗ trợ kéo thả thẳng tệp .zip này mà không cần giải nén!)
+4. Chờ 15-20 giây -> nhận đường link dạng: https://stc-iphone-2026.pages.dev
+
+BƯỚC 3: CÀI RA MÀN HÌNH CHÍNH TRÊN IPHONE 13 (BẰNG SAFARI)
+1. Mở đúng ứng dụng Safari trên iPhone 13 (không dùng Chrome hay mở trong Zalo).
+2. Nhập đường link https://...pages.dev vừa tạo -> chờ app hiện lên đầy đủ.
+3. Bấm nút Chia sẻ (ô vuông có mũi tên hướng lên ở giữa cạnh dưới màn hình).
+4. Vuốt lên chọn "Thêm vào MH chính" (Add to Home Screen) -> bấm "Thêm" (Add).
+5. Quay ra Màn hình chính mở biểu tượng "Sổ Tài Chính" -> chạy toàn màn hình như app thật!
+
+BƯỚC 4: KIỂM TRA OFFLINE & NẠP DỮ LIỆU .JSON TỪ ANDROID / PC
+- Bật Chế độ máy bay -> bấm mở biểu tượng Sổ Tài Chính vẫn chạy mượt 100% không cần mạng.
+- Gửi tệp sao lưu .JSON sang iPhone -> lưu vào ứng dụng Tệp (Files) -> mở Sổ Tài Chính ->
+  bấm ⚙️ Cài đặt -> 📥 Nhập .JSON -> chọn tệp là xong!
+================================================================================

@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "Sổ Tài Chính",
+  "short_name": "Sổ Tài Chính",
+  "description": "Quản lý dòng tiền cá nhân 100% Offline cho iPhone",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#12100e",
+  "theme_color": "#1b1816",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
